@@ -1,0 +1,394 @@
+/* 1. Import & Variables */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --color-bg:        #FFFFFF; /* pure white for max contrast */
+  --color-surface:   #F4F5F7; /* very light gray surface */
+  --color-primary:   #1F2041; /* Dark Navy */
+  --color-secondary: #3F5765; /* deeper Steel Blue */
+  --color-accent:    #F25F5C; /* Coral */
+  --color-text:      #2E2E2E; /* Dark charcoal */
+  --color-muted:     #6E7E91; /* Muted Gray */
+  --color-info:      #2563EB; /* Info links */
+
+  /* Typography */
+  --font-base:       'Roboto', sans-serif;
+  --font-heading:    'Montserrat', sans-serif;
+
+  --fs-xs:           0.75rem; /* 12px */
+  --fs-sm:           0.875rem;/* 14px */
+  --fs-md:           1rem;    /* 16px */
+  --fs-lg:           1.25rem; /* 20px */
+  --fs-xl:           1.5rem;  /* 24px */
+  --fs-xxl:          2rem;    /* 32px */
+
+  --lh-base:         1.6;
+  --lh-heading:      1.2;
+
+  /* Layout */
+  --spacer-xxs:      0.25rem;
+  --spacer-xs:       0.5rem;
+  --spacer-sm:       1rem;
+  --spacer-md:       1.5rem;
+  --spacer-lg:       2.5rem;
+  --spacer-xl:       4rem;
+
+  --container-max:   1200px;
+}
+
+/* 2. Global Reset & Base Styles */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--fs-md);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-info);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* 3. Container Utility */
+
+.container {
+  width: 90%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: var(--spacer-lg);
+  padding-bottom: var(--spacer-lg);
+}
+
+/* 4. Typography Scale */
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: var(--spacer-sm);
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  color: var(--color-primary);
+}
+
+h1 { font-size: clamp(2rem, 5vw, var(--fs-xxl)); }
+h2 { font-size: clamp(1.75rem, 4vw, var(--fs-xl)); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+h5 { font-size: var(--fs-sm); }
+h6 { font-size: var(--fs-xs); color: var(--color-secondary); }
+
+/* Section subtitle style */
+section > h2 + p {
+  max-width: 700px;
+  margin: var(--spacer-xs) auto var(--spacer-lg);
+  color: var(--color-muted);
+  font-size: var(--fs-lg);
+  text-align: center;
+}
+
+/* 5. Navigation Header */
+
+#home {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+#home .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-lg);
+}
+
+.profile_name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-xxs);
+}
+
+.profile_name span {
+  font-size: var(--fs-xxl);
+  font-weight: 700;
+}
+
+.profile_name .contact_info {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-lg);
+  color: var(--color-surface);
+  gap: var(--spacer-xxs);
+}
+.profile_name .contact_info img {
+  width: 3rem;      /* ~16px */
+  height: auto;
+}
+
+.topdiv {
+  display: flex;
+  gap: var(--spacer-lg);
+}
+
+.topmenu {
+  display: block;
+  padding: var(--spacer-xs) var(--spacer-md);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: #fff;
+}
+
+.topmenu:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: 4px;
+}
+
+/* 6. About Me Section */
+
+#about-me .about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: center;
+  gap: var(--spacer-lg);
+}
+
+.profile_image {
+  border-radius: 8px;
+}
+
+#about-me p {
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+}
+
+/* 7. Skills Section */
+
+.all_skills {
+  display: grid;
+  gap: var(--spacer-lg);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.skill {
+  background-color: var(--color-surface);
+  padding: var(--spacer-md);
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill img {
+  height: 60px;
+  margin-bottom: var(--spacer-sm);
+}
+
+.skill h6 {
+  position: relative;
+  margin-bottom: var(--spacer-xs);
+  font-size: var(--fs-lg);
+}
+
+.skill h6::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+/* 8. Projects Section */
+
+.projects-container {
+  display: grid;
+  gap: var(--spacer-lg);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.project-card {
+  background-color: var(--color-surface);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card h3 {
+  padding: var(--spacer-md);
+  position: relative;
+}
+
+.project-card h3::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: var(--spacer-md);
+  width: 40px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+.project-card ul {
+  padding: 0 var(--spacer-md) var(--spacer-md);
+}
+
+.project-card li {
+  margin-bottom: var(--spacer-xs);
+  color: var(--color-text);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* 9. Contact Form */
+
+#contact fieldset {
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: 8px;
+  padding: var(--spacer-lg);
+  max-width: 480px;
+  margin: var(--spacer-lg) auto;
+}
+
+#contact legend {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--spacer-md);
+  text-align: center;
+}
+
+#contact input,
+#contact textarea {
+  width: 100%;
+  padding: var(--spacer-sm);
+  margin-bottom: var(--spacer-md);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  font-size: var(--fs-md);
+}
+
+#contact button {
+  display: block;
+  width: 100%;
+  padding: var(--spacer-sm);
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#contact button:hover {
+  background-color: var(--color-secondary);
+}
+
+/* 10. Utility & Overlays */
+
+.iconbutton {
+  position: fixed;
+  bottom: var(--spacer-lg);
+  right: var(--spacer-lg);
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.4);
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.popup.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.popup .content {
+  background-color: white;
+  padding: var(--spacer-lg);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.popup img {
+  width: 60px;
+  margin-bottom: var(--spacer-sm);
+}
+
+.popup button {
+  margin-top: var(--spacer-md);
+  padding: var(--spacer-sm) var(--spacer-lg);
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.popup button:hover {
+  background-color: var(--color-secondary);
+}
+
+/* 11. Responsive Tweaks */
+
+@media (max-width: 600px) {
+  .topdiv {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacer-sm);
+  }
+  
+  #home .container {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacer-md);
+  }
+}

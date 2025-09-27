@@ -1,0 +1,11 @@
+Summary - Copilot
+
+I created the portfolio on my own, but I asked Copilot to help me with the typography, color scheme, and layout. I implemented those suggestions into the project, although I made a few personal adjustments.
+
+Later, I asked for help refining the hover effects and animations in the skills and projects sections, including adding shadows. Copilot also helped me clean up the code by removing redundant styles and optimizing the structure.
+
+After that, I needed assistance with media queries. Copilot guided me through adapting the design for mobile devices, tablets, and desktop screens. I requested specific changes, and then I incorporated them myself.
+
+Modals and tooltips were added with Copilot’s help to improve usability, enhance typography and colors, and optimize the layout.
+
+Finally, I made a few final tweaks—and this is the finished result.

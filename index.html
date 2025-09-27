@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alex Styles – Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header id="home">
+    <div class="container header-content">
+      <div class="profile_name">
+        <span>Alex Styles</span>
+        <div class="contact_info">
+          <img src="html_finalprojimages/envelope.png" alt="Email icon"/>
+          <a href="mailto:alex.styles@gmail.com">alex.styles@gmail.com</a>
+        </div>
+        <div class="contact_info">
+          <img src="html_finalprojimages/phone.png" alt="Phone icon"/>
+          <a href="tel:+13456764598">+1 (345) 676-4598</a>
+        </div>
+      </div>
+
+      <nav class="topdiv">
+        <a class="topmenu" href="#about-me">About Me</a>
+        <a class="topmenu" href="#skills">Skills</a>
+        <a class="topmenu" href="#projects">Projects</a>
+        <a class="topmenu" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About Me -->
+  <section id="about-me" class="container">
+    <div class="about-grid">
+      <img 
+        src="man-8847063_1280.jpg" 
+        alt="Alex Styles portrait" 
+        class="profile_image"
+      />
+
+      <div class="about-text">
+        <h1>
+          Hello, I’m Alex Styles 
+          <img 
+            src="html_finalprojimages/waving-hand.png" 
+            alt="Waving hand icon" 
+            width="48"
+          />
+        </h1>
+        <p>
+          I’m a full-stack developer with two years of hands-on experience
+          building cloud-native microservices and dynamic user interfaces.
+          I specialize in IBM Cloud deployments and leverage Watson services
+          like Assistant, NLU, and Sentiment Analyzer to bring apps to life.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <h2>Skills</h2>
+    <div class="all_skills">
+      <div class="skill">
+        <img src="html_finalprojimages/html5.png" alt="HTML5 logo"/>
+        <h6>HTML5</h6>
+        <p>2 years experience</p>
+      </div>
+      <div class="skill">
+        <img src="html_finalprojimages/js.jpeg" alt="JavaScript logo"/>
+        <h6>JavaScript</h6>
+        <p>3 years experience</p>
+      </div>
+      <div class="skill">
+        <img src="800px-Python-logo-notext.svg.png" alt="Python logo"/>
+        <h6>Python</h6>
+        <p>2 years experience</p>
+      </div>
+      <div class="skill">
+        <img src="800px-Java_programming_language_logo.svg.png" alt="Java logo"/>
+        <h6>Java</h6>
+        <p>2 years experience</p>
+      </div>
+      <div class="skill">
+        <img src="1200px-PHP-logo.svg.png" alt="PHP logo"/>
+        <h6>PHP</h6>
+        <p>2 years experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project-card">
+        <h3>EcoShop Online</h3>
+        <ul>
+          <li>
+            A sustainable e-commerce platform built with Python and JavaScript,
+            featuring secure payment gateways and a responsive UI.
+          </li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <h3>LearnHub</h3>
+        <ul>
+          <li>
+            An interactive learning site powered by Django and React,
+            offering courses, tutorials, and progress tracking.
+          </li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <h3>TravelExplorer</h3>
+        <ul>
+          <li>
+            A travel blog with guides and itineraries, built using HTML5, CSS3,
+            Python, and modern JavaScript for dynamic content.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="container">
+    <fieldset>
+      <legend>Get in Touch</legend>
+      <input type="text" placeholder="Your Name"/>
+      <input type="email" placeholder="Your Email"/>
+      <textarea placeholder="Your Message" rows="6"></textarea>
+      <button id="recommend_btn" onclick="addRecommendation()">
+        Submit
+      </button>
+    </fieldset>
+  </section>
+
+  <!-- Scroll-to-Top Button -->
+  <div class="iconbutton" onclick="scrollToTop()">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         viewBox="0 0 24 24" 
+         fill="none" 
+         stroke="white" 
+         stroke-width="1.5">
+      <path stroke-linecap="round" 
+            stroke-linejoin="round" 
+            d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 
+               12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="popup" id="popup">
+    <img 
+      src="html_finalprojimages/checkmark--outline.svg" 
+      alt="Success icon"
+    />
+    <h3>Thank you for your recommendation!</h3>
+    <button onclick="showPopup(false)">OK</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
